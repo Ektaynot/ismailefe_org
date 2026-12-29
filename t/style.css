@@ -132,3 +132,6 @@ button{min-height:40px}
 #transcript .script p{margin:.16em 0}
 @media(min-width:951px){#transcript .script p{font-size:min(1.63vw,2.82vh);line-height:1.25}}
 @media(max-width:700px){#seek{min-width:0}.player{gap:.22em;padding-right:.4em}.player button{padding:.45em}}
+
+main[data-page="10"] .closure h1{font-size:clamp(34px,min(4.5vw,8vh),100px);line-height:1.12;margin-bottom:.55em}
+.closure .prompt{font-weight:700;color:var(--green);margin-bottom:0}

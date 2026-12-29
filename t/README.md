@@ -10,7 +10,7 @@ Open index.html in a browser. The whole Smartboard folder works locally without 
 - Check answers marks the board choices. Show answers displays the key. Hide answers restores the board choices. Use Reset activity in the menu for a fresh start. Reloading clears all progress.
 - For Handout 1D, keep the word bank on screen during playback. Students use the complete dialogue on paper. Use the two sets of six lines for checking. Reveal each half separately.
 - For Handout 2, save the check until the class has heard both plays. The pair and sharing screens accept any preference. Yes and No refer to Mia’s two Saturday suggestions.
-- For closure, show each prompt and let pupils respond before revealing the answer. Finish opens the end screen.
+- For closure, revisit the remote and ask whether it is fair for one person to choose every time. Select Next question for the pair discussion, then Share with the class to invite responses. Finish opens the end screen.
 
 ## GitHub Pages
 

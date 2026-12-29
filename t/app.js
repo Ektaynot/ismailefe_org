@@ -15,7 +15,7 @@ const pages=[
  'What am I?','Match the pictures','Usually or prefer?',
  'What’s the problem?','What do Emma and John watch?','What do Emma and John say?',
  'What does Mia usually watch?','What does Mia suggest?',
- 'Ask your partner','Share your answers','Thumbs up or down?'];
+ 'Ask your partner','Share your answers','Choosing a show together'];
 const shows=['cartoon','quiz show','the news','football match','animal documentary'],pics=['cartoon','quiz','news','football','lion'],order=[0,3,1,2,4],labels=['a cartoon','a quiz show','the news','a football match','an animal documentary'];
 const rows=[['Emma usually watches','cartoons','animal documentaries','the news'],['Emma prefers','quiz shows','football matches','cartoons'],['John usually watches','the news','quiz shows','cartoons'],['John prefers','cartoons','football matches','quiz shows']];
 const keys={3:[1],4:[1,0,2,1],6:[0],7:[1,4]},words=['answers','Dad','team','one','Mum'],gaps=[3,2,1,0];
@@ -113,7 +113,16 @@ function render(){
  case 6:html+=prompt('Mia is coming over on Saturday. Listen to her message.')+'<div class="panel"><h2>What does she usually watch after school?</h2><p class="prompt">Circle one answer.</p><div class="row">'+['cartoons','quiz shows','football matches'].map((x,n)=>option(x,n)).join('')+'</div></div>'+actions();break;
  case 7:html+=prompt('Listen again. Tick two shows for Saturday.')+'<div class="grid">'+order.map(n=>option(labels[n],n)).join('')+'</div>'+actions();break;
  case 8:case 9:html+=prompt(index===8?'Take turns. Write your partner’s name and choice.':'Tell the class what your partner prefers.')+'<div class="panel quote">'+(index===8?'Which show do you prefer?<br><strong>I prefer …</strong>':'My partner prefers …')+'</div><div class="bank">'+order.map(n=>button('choice:'+n,labels[n],s.choice===n?'selected':'')).join('')+'</div><div class="row">Did Mia suggest that show for Saturday? '+button('yes','Yes','plain')+button('no','No','plain')+'<strong role="status">'+(s.feedback||'')+'</strong></div>';break;
- case 10:html+=`<div class="panel quote">${['“Mia usually watches quiz shows.”','What does Mia usually watch?','What does Mia suggest for Saturday?'][s.stage]}</div>`+prompt(['Show thumbs up or thumbs down.','Tell the class.','Tell your partner one suggestion each.'][s.stage])+`<div class="actions">${button('reveal',s.show?'Hide answer':'Show answer','plain')}${button('advance',s.stage<2?'Next question':'Start again','gold')}</div>`+(s.show?'<h2 class="feedback">'+['Thumbs down.','She usually watches cartoons.','A quiz show and an animal documentary.'][s.stage]+'</h2>':'');break;
+ case 10:{
+  const question=s.stage===0?'Is it fair if one person always chooses what to watch?':'How can we choose a TV show together?';
+  const cue=['','Talk about your ideas with a partner.','Share your ideas with the class.'][s.stage];
+  const action=['Next question','Share with the class','Start again'][s.stage];
+  html=`<div class="hero closure"><div aria-live="polite"><h1>${question}</h1>
+   ${cue?prompt(cue):''}
+   ${button('advance',action+' '+icon(s.stage===2?'reset':'next'),'gold')}</div>
+   <img class="art" src="assets/remote.svg" alt="TV remote control"></div>`;
+  break;
+ }
  }
  $('screen').dataset.page=index;
  $('screen').className=index===5&&s.part?'reading':'';
